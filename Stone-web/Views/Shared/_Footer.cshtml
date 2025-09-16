@@ -1,0 +1,138 @@
+﻿<footer class="footer-section style-radius bg-cover bg-cover"
+        style="background-image: url('@Url.Content("~/img/footer/bg.jpg")');">
+    <div class="container">
+        <div class="contact-info-area">
+            <a asp-controller="Home" asp-action="Index" class="logo-img wow fadeInUp" data-wow-delay=".2s">
+                <img src="@Url.Content("~/img/logo/black-logo.svg")" alt="logo" />
+            </a>
+
+            <div class="contact-info-items wow fadeInUp" data-wow-delay=".4s">
+                <div class="icon"><i class="fa-sharp fa-solid fa-location-dot"></i></div>
+                <div class="content">
+                    <p>Office location</p>
+                    <h3>4648 Rocky, New York</h3>
+                </div>
+            </div>
+
+            <div class="contact-info-items wow fadeInUp" data-wow-delay=".6s">
+                <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="content">
+                    <p>Send email</p>
+                    <h3><a href="mailto:example@gmail.com">example@gmail.com</a></h3>
+                </div>
+            </div>
+
+            <div class="contact-info-items wow fadeInUp" data-wow-delay=".8s">
+                <div class="icon"><i class="fa-solid fa-phone-volume"></i></div>
+                <div class="content">
+                    <p>Call emergency</p>
+                    <h3><a href="tel:+88012365499">+88 0123 654 99</a></h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-widgets-wrapper">
+            <div class="row">
+
+                <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                    <div class="single-footer-widget">
+                        <div class="widget-head"><h5>About Company</h5></div>
+                        <div class="footer-content">
+                            <p>
+                                Nullam interdum libero vitae pretium aliquam <br />
+                                donec nibh purus laoreet in ullamcorper vel <br />
+                                malesuada sit amet enim.
+                            </p>
+                            <div class="social-icon d-flex align-items-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+                    <div class="single-footer-widget">
+                        <div class="widget-head"><h5>Quick Link</h5></div>
+                        <ul class="list-area">
+                            <li><a asp-controller="About" asp-action="Index"><i class="fa-solid fa-chevrons-right"></i> About Us</a></li>
+                            <li><a asp-controller="Contact" asp-action="Index"><i class="fa-solid fa-chevrons-right"></i> Contact Us</a></li>
+                            <li><a asp-controller="Blog" asp-action="Index"><i class="fa-solid fa-chevrons-right"></i> Blog & News</a></li>
+                            <li><a asp-controller="Home" asp-action="Faq"><i class="fa-solid fa-chevrons-right"></i> FAQ’s</a></li>
+                            <li><a asp-controller="Account" asp-action="Login"><i class="fa-solid fa-chevrons-right"></i> Login / Register</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".6s">
+                    <div class="single-footer-widget">
+                        <div class="widget-head"><h5>Our Services</h5></div>
+                        <ul class="list-area">
+                            <li><a asp-controller="Service" asp-action="Details" asp-route-id="1"><i class="fa-solid fa-chevrons-right"></i> Construction</a></li>
+                            <li><a asp-controller="Service" asp-action="Details" asp-route-id="2"><i class="fa-solid fa-chevrons-right"></i> House Renovation</a></li>
+                            <li><a asp-controller="Service" asp-action="Details" asp-route-id="3"><i class="fa-solid fa-chevrons-right"></i> Material Supply</a></li>
+                            <li><a asp-controller="Service" asp-action="Details" asp-route-id="4"><i class="fa-solid fa-chevrons-right"></i> Project Management</a></li>
+                            <li><a asp-controller="Service" asp-action="Details" asp-route-id="5"><i class="fa-solid fa-chevrons-right"></i> Heating and Water</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".8s">
+                    <div class="single-footer-widget">
+                        <div class="widget-head"><h5>Instagram</h5></div>
+                        <div class="footer-gallery">
+                            <div class="gallery-wrap">
+                                <div class="gallery-item">
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-1.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-1.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-2.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-2.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-3.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-3.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="gallery-item">
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-4.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-4.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-5.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-5.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                    <div class="thumb">
+                                        <a href="@Url.Content("~/img/footer/gallery-6.jpg")" class="img-popup">
+                                            <img src="@Url.Content("~/img/footer/gallery-6.jpg")" alt="gallery-img" />
+                                            <div class="icon"><i class="far fa-plus"></i></div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© All Copyright 2024 by <a asp-controller="Home" asp-action="Index">Xbuild</a></p>
+        </div>
+    </div>
+</footer>

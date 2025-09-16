@@ -1,0 +1,424 @@
+﻿@model IEnumerable<Stone_web.Models.Blog>
+
+<div class="container-fluid mt-3">
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-gradient-primary text-white p-3" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-pen-fancy fa-lg me-2"></i>
+                <h3 class="mb-0 mx-2">Create Blog</h3>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-4">
+                            <label for="Title" class="form-label fw-bold">
+                                <i class="fas fa-heading me-2 text-primary"></i>Blog Title
+                            </label>
+                            <input type="text" id="Title" name="Title" class="form-control form-control-lg shadow-sm" 
+                                   placeholder="Enter an engaging blog title" required style="border-radius:10px; border-left:4px solid #4e73df;">
+                            <div class="invalid-feedback">Please enter a blog title</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="Content" class="form-label fw-bold">
+                                <i class="fas fa-paragraph me-2 text-primary"></i>Blog Content
+                            </label>
+                            <textarea id="Content" name="Content" class="form-control shadow-sm" rows="8" 
+                                     placeholder="Write your blog content here..." required style="border-radius:10px; border-left:4px solid #4e73df;"></textarea>
+                            <div class="invalid-feedback">Please enter blog content</div>
+                            <small class="text-muted mt-1 d-block">Supports HTML formatting for rich text content</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="mb-4">
+                            <label for="Image" class="form-label fw-bold">
+                                <i class="fas fa-image me-2 text-primary"></i>Blog Image
+                            </label>
+                            <div class="custom-file-container">
+                                <input type="file" id="Image" name="image" class="form-control shadow-sm" 
+                                       accept="image/*" onchange="previewImage(this)" style="border-radius:10px;">
+                                <div id="imagePreviewContainer" class="mt-3 text-center d-none">
+                                    <div class="position-relative d-inline-block">
+                                        <img id="imagePreview" src="#" alt="Image Preview" 
+                                             style="max-width:100%; max-height:200px; border-radius:8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" />
+                                        <button type="button" class="btn btn-sm btn-danger position-absolute" 
+                                                style="top:5px; right:5px; border-radius:50%; width:30px; height:30px; padding:0;"
+                                                onclick="clearImagePreview()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2 text-muted small">Image Preview</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card bg-light border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h6 class="mb-3 text-primary"><i class="fas fa-info-circle me-2"></i>Blog Creation Tips</h6>
+                                <ul class="small text-muted ps-3">
+                                    <li class="mb-2">Use an eye-catching title to grab attention</li>
+                                    <li class="mb-2">Include relevant keywords in your content</li>
+                                    <li class="mb-2">Add high-quality images for better engagement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-primary px-5 py-2" style="border-radius:50px;">
+                        <i class="fas fa-paper-plane me-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <script>
+            (function() {
+                'use strict';
+                window.addEventListener('load', function() {
+                    var forms = document.getElementsByClassName('needs-validation');
+                    var validation = Array.prototype.filter.call(forms, function(form) {
+                        form.addEventListener('submit', function(event) {
+                            if (form.checkValidity() === false) {
+                                event.preventDefault();
+                                event.stopPropagation();
+                            }
+                            form.classList.add('was-validated');
+                        }, false);
+                    });
+                }, false);
+            })();
+            
+            function previewImage(input) {
+                var preview = document.getElementById('imagePreview');
+                var container = document.getElementById('imagePreviewContainer');
+                
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        container.classList.remove('d-none');
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+            
+            function clearImagePreview() {
+                var input = document.getElementById('Image');
+                var preview = document.getElementById('imagePreview');
+                var container = document.getElementById('imagePreviewContainer');
+                
+                input.value = '';
+                preview.src = '#';
+                container.classList.add('d-none');
+            }
+        </script>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-gradient-secondary text-white p-3" style="background: linear-gradient(135deg, #6c757d, #495057);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-list fa-lg me-2"></i>
+                    <h3 class="mb-0 mx-2">Blogs</h3>
+                </div>
+                <span class="badge bg-light text-dark">@Model.Count() entries</span>
+            </div>
+        </div>
+        <div class="card-body p-3">
+            <div class="table-responsive">
+                <table id="blogsTable" class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Created At</th>
+                            <th>Title</th>
+                            <th>Content</th>
+                            <th>Image</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Select((blog, i) => new { blog, i }))
+                        {
+                            <tr>
+                                <td>@(item.i + 1)</td>
+                                <td>@item.blog.CreatedAt.ToString("dd-MM-yyyy")</td>
+                                <td>@item.blog.Title</td>
+                                <td>@item.blog.Content</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.blog.ImagePath))
+                                    {
+                                        <img src="@item.blog.ImagePath" alt="Blog Image" style="width: 100px; height: auto;">
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal(@item.blog.Id)" title="Edit Blog">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            onclick="showDeleteConfirm(@item.blog.Id)" title="Delete Blog">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                    <form id="deleteBlogForm_@item.blog.Id" asp-action="Delete" asp-controller="Quotes" method="post" style="display:none;">
+                                        <input type="hidden" name="id" value="@item.blog.Id" />
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-light p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted"><i class="fas fa-info-circle me-1 mx-1"></i>Showing all blogs</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editBlogModal" tabindex="-1" aria-labelledby="editBlogModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 15px; overflow: hidden;">
+         
+            <div id="editModalContent">
+                <div class="modal-body text-center p-5" style="background: linear-gradient(to bottom, #f8f9ff 0%, #ffffff 100%);">
+                    <div class="mb-3">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <h5 class="text-primary mb-2">Loading Blog Details</h5>
+                    <p class="text-muted mb-0">Please wait while we fetch the blog information...</p>
+                    <div class="mt-4">
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
+            <div class="modal-header bg-danger text-white" style="border-radius: 15px 15px 0 0;">
+                <h5 class="modal-title" id="deleteConfirmModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete
+                </h5>
+            </div>
+            <div class="modal-body text-center">
+                <div class="mb-3">
+                    <i class="fas fa-trash-alt fa-3x text-danger"></i>
+                </div>
+                <h5 class="mb-2">Are you sure you want to delete this blog?</h5>
+                <p class="text-muted mb-0">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-danger px-4" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.modal-backdrop {
+    background: rgba(102, 126, 234, 0.3) !important;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+    border: none !important;
+}
+
+@@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.form-control:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+}
+
+.upload-area {
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.upload-area:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15) !important;
+}
+
+.btn {
+    transition: all 0.3s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card {
+    transition: all 0.3s ease !important;
+}
+
+.card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+@@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 10px !important;
+    }
+    
+    .modal-content {
+        border-radius: 12px !important;
+    }
+}
+</style>
+
+@section Scripts {
+<script>
+    $(function() {
+        $('#blogsTable').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "ajax": {
+                "url": "/admin/Quotes/GetBlogsData",
+                "type": "POST"
+            },
+            "columns": [
+                { "data": "rowNumber" },
+                { "data": "createdAt" },
+                { "data": "title" },
+                { "data": "content" },
+                { "data": "image", "orderable": false, "searchable": false },
+                { "data": "actions", "orderable": false, "searchable": false }
+            ]
+        });
+    });
+    
+    function openEditModal(blogId) {
+
+        $('#editBlogModal').modal('show');
+       
+        $('#editModalContent').html(`
+            <div class="modal-body text-center p-5" style="background: linear-gradient(to bottom, #f8f9ff 0%, #ffffff 100%);">
+                <div class="mb-3">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                    </div>
+                </div>
+                <h5 class="text-primary mb-2">Loading Blog Details</h5>
+                <p class="text-muted mb-0">Please wait while we fetch the blog information...</p>
+            </div>
+        `);
+        
+        $.ajax({
+            url: '/admin/Quotes/GetEditForm/' + blogId,
+            type: 'GET',
+            success: function(data) {
+                $('#editModalContent').html(data);
+                setupEditForm();
+            },
+            error: function(xhr, status, error) {
+                $('#editModalContent').html(`
+                    <div class="modal-body text-center p-5" style="background: linear-gradient(to bottom, #fff5f5 0%, #ffffff 100%);">
+                        <div class="mb-3">
+                            <div class="p-3 rounded-circle d-inline-block" style="background: rgba(220, 53, 69, 0.1);">
+                                <i class="fas fa-exclamation-triangle fa-3x text-danger"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-danger mb-2">Oops! Something went wrong</h4>
+                        <p class="text-muted mb-4">Unable to load blog details. Please check your connection and try again.</p>
+                    </div>
+                `);
+            }
+        });
+    }
+
+    function setupEditForm() {
+        const editForm = document.getElementById('editQuoteForm');
+        if (editForm) {
+            editForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitEditForm();
+            });
+        }
+    }
+    
+    function submitEditForm() {
+        const form = document.getElementById('editQuoteForm');
+        const formData = new FormData(form);
+        const submitBtn = document.getElementById('saveEditBtn');
+        
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+        submitBtn.disabled = true;
+        
+        $.ajax({
+            url: '/admin/Quotes/EditAjax',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    showEditFormMessage('Blog updated successfully!', 'success');
+                    setTimeout(function() {
+                        $('#editBlogModal').modal('hide');
+                        $('#blogsTable').DataTable().ajax.reload();
+                    }, 1500);
+                } else {
+                    showEditFormMessage(response.message || 'Error updating blog', 'danger');
+                }
+            },
+            error: function(xhr, status, error) {
+                let errorMessage = 'An error occurred while updating the blog.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                showEditFormMessage(errorMessage, 'danger');
+            },
+            complete: function() {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
+   
+    let deleteBlogId = null;
+    function showDeleteConfirm(blogId) {
+        deleteBlogId = blogId;
+        var modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+        modal.show();
+        document.getElementById('confirmDeleteBtn').onclick = function() {
+            if (deleteBlogId) {
+                document.getElementById('deleteBlogForm_' + deleteBlogId).submit();
+                deleteBlogId = null;
+                modal.hide();
+            }
+        };
+    }
+    window.openEditModal = openEditModal;
+    window.setupEditForm = setupEditForm;
+    window.submitEditForm = submitEditForm;
+    window.showDeleteConfirm = showDeleteConfirm;
+</script>
+}

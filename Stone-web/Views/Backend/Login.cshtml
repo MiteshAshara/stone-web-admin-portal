@@ -1,0 +1,145 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+     <link rel="shortcut icon" href="@Url.Content("~/img/favicon.svg")" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+        }
+        .login-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .login-header {
+            background: #4e73df;
+            padding: 25px;
+            text-align: center;
+        }
+        .login-header h2 {
+            color: white;
+            margin: 0;
+            font-weight: 600;
+        }
+        .login-body {
+            padding: 35px;
+        }
+        .brand-logo {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #4e5d78;
+            margin-bottom: 8px;
+        }
+        .btn-custom {
+            background: #4e73df;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover {
+            background: #2e59d9;
+            box-shadow: 0 5px 15px rgba(78, 115, 223, 0.4);
+        }
+        .form-floating label {
+            padding-left: 20px;
+        }
+        .input-icon-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            z-index: 10;
+        }
+        .icon-padded {
+            padding-left: 45px;
+        }
+        .alert {
+            animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container login-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-8">
+                @if (ViewData["Error"] != null)
+                {
+                    <div class="alert alert-danger text-center mb-4" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>@ViewData["Error"]
+                    </div>
+                }
+                
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="brand-logo">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h2>Admin Login</h2>
+                    </div>
+                    <div class="login-body">
+                        <form method="post" action="/admin/Login" novalidate>
+                            <div class="mb-4">
+                                <label for="username" class="form-label">Username</label>
+                                <div class="input-icon-group mb-3">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="username" name="username" class="form-control icon-padded" 
+                                           placeholder="Enter your username" required />
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-icon-group mb-3">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <input type="password" id="password" name="password" class="form-control icon-padded" 
+                                           placeholder="Enter your password" required />
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-custom btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,226 @@
+﻿@model Blog
+
+<div id="smooth-wrapper mb-5">
+    <div id="smooth-content">
+        <div class="breadcrumb-wrapper bg-cover" style="background-image: url('@Url.Content("~/img/breadcrumb-bg.jpg")');">
+            <div class="shape-image float-bob-y">
+                <img src="@Url.Content("~/img/vector.png")" alt="img">
+            </div>
+            <div class="container">
+                <div class="breadcrumb-wrapper-items">
+                    <div class="page-heading">
+                        <div class="breadcrumb-sub-title">
+                            <h1 class="wow fadeInUp" data-wow-delay=".3s">Blog Details</h1>
+                        </div>
+                        <ul class="breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                            <li>
+                                <a asp-controller="Home" asp-action="Index">
+                                    Home
+                                </a>
+                            </li>
+                            <li>
+                                <i class="fa-sharp fa-solid fa-slash-forward"></i>
+                            </li>
+                            <li>
+                                Blog Details
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="breadcrumb-image">
+                        <img src="@Url.Content("~/img/breadcrumb-image.png")" alt="img" class="float-bob-x">
+                        <div class="bar-shape">
+                            <img src="@Url.Content("~/img/breadcrumb-bar.png")" alt="img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="news-standard fix section-padding">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-8">
+                        <div class="blog-post-details" style="background: #fff; border-radius: 15px; box-shadow: 0 5px 30px rgba(0,0,0,0.05); overflow: hidden; transition: all 0.3s ease;">
+                            <div class="single-blog-post">
+                                <div class="post-featured-thumb" style="height: 450px; background-image: url('@Url.Content(Model.ImagePath)'); background-size: cover; background-position: center; position: relative;">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); height: 150px;"></div>
+                                </div>
+
+                                <div class="post-content" style="padding: 30px;">
+                                    <ul class="post-list d-flex align-items-center flex-wrap" style="margin: 0; padding: 0; list-style: none; gap: 20px; margin-bottom: 20px;">
+                                        <li style="background: #f8f9fa; padding: 8px 15px; border-radius: 30px; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                                            <i class="fa-regular fa-user" style="color: #ff5e14;"></i>
+                                            <span>By Admin</span>
+                                        </li>
+                                        <li style="background: #f8f9fa; padding: 8px 15px; border-radius: 30px; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                                            <i class="fa-solid fa-calendar-days" style="color: #ff5e14;"></i>
+                                            <span>@Model.CreatedAt.ToString("dd MMM yyyy")</span>
+                                        </li>
+                                        <li style="background: #f8f9fa; padding: 8px 15px; border-radius: 30px; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                                            <i class="fa-solid fa-tag" style="color: #ff5e14;"></i>
+                                            <span>Blog</span>
+                                        </li>
+                                    </ul>
+
+                                    <h3 style="font-size: 32px; font-weight: 700; margin-bottom: 25px; color: #222; line-height: 1.3;">@Model.Title</h3>
+
+                                    <div style="font-size: 16px; line-height: 1.8; color: #555; margin-bottom: 25px; padding-bottom: 30px; border-bottom: 1px solid #eee;">
+                                        @Html.Raw(Model.Content)
+                                    </div>
+
+                                    <div class="social-share" style="margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #eee;">
+                                        <h5 style="font-size: 18px; margin-bottom: 15px; font-weight: 600;">Share this post:</h5>
+                                        <ul style="display: flex; gap: 15px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap;">
+                                            <li>
+                                                <a href="https://www.facebook.com/sharer/sharer.php?u=@(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.Path)" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #3b5998; color: white; border-radius: 50%; text-decoration: none; transition: all 0.3s ease;">
+                                                    <i class="fa-brands fa-facebook-f"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://twitter.com/intent/tweet?url=@(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.Path)&text=@Model.Title" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #1da1f2; color: white; border-radius: 50%; text-decoration: none; transition: all 0.3s ease;">
+                                                    <i class="fa-brands fa-twitter"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.linkedin.com/shareArticle?mini=true&url=@(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.Path)&title=@Model.Title" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #0077b5; color: white; border-radius: 50%; text-decoration: none; transition: all 0.3s ease;">
+                                                    <i class="fa-brands fa-linkedin-in"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://api.whatsapp.com/send?text=@Model.Title - @(Context.Request.Scheme)://@(Context.Request.Host)@(Context.Request.Path)" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #25D366; color: white; border-radius: 50%; text-decoration: none; transition: all 0.3s ease;">
+                                                    <i class="fa-brands fa-whatsapp"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.instagram.com/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d); color: white; border-radius: 50%; text-decoration: none; transition: all 0.3s ease;">
+                                                    <i class="fa-brands fa-instagram"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="related-posts">
+                                        <h4 style="font-size: 22px; margin-bottom: 25px; position: relative; padding-left: 15px; font-weight: 600;">
+                                            <span style="display: block; width: 5px; height: 100%; background: #ff5e14; position: absolute; left: 0; top: 0; border-radius: 3px;"></span>
+                                            Related Posts
+                                        </h4>
+
+                                        <div class="row g-4">
+                                            @foreach (var next in ViewBag.NextBlogs as List<Blog>)
+                                            {
+                                                <div class="col-lg-6">
+                                                    <div class="details-image" style="border-radius: 10px; overflow: hidden; box-shadow: 0 3px 15px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@next.Id" style="display: block; position: relative; overflow: hidden;">
+                                                            <img src="@Url.Content(next.ImagePath)" alt="@next.Title" style="width:100%; height:200px; object-fit:cover; transition: transform 0.5s ease;">
+                                                            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.2); opacity: 0; transition: all 0.3s ease;"></div>
+                                                        </a>
+                                                        <div style="padding: 15px;">
+                                                            <h6 style="margin-bottom: 5px; font-size: 16px; line-height: 1.4; font-weight: 600;">
+                                                                <a asp-controller="Home" asp-action="Details" asp-route-id="@next.Id" style="color:#222; transition: color 0.3s ease;">
+                                                                    @(next.Title.Length > 45 ? next.Title.Substring(0, 45) + "..." : next.Title)
+                                                                </a>
+                                                            </h6>
+                                                            <div style="font-size: 13px; color: #777;">
+                                                                <i class="fa-solid fa-calendar-days" style="margin-right: 5px;"></i> @next.CreatedAt.ToString("dd MMM yyyy")
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        .details-image:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+                        }
+
+                            .details-image:hover img {
+                                transform: scale(1.05);
+                            }
+
+                        .details-image a:hover + div h6 a {
+                            color: #ff5e14 !important;
+                        }
+
+                        .details-image:hover a div {
+                            opacity: 1;
+                        }
+                    </style>
+                    <div class="col-12 col-lg-4">
+                        <div class="main-sidebar">
+                            <div class="card shadow-sm border-0 mb-4" style="border-radius: 15px; overflow: hidden;">
+                                <div class="card-header bg-gradient-primary text-white p-3 border-0" style="background: linear-gradient(135deg, #ff5e14, #ff8f50);">
+                                    <h4 class="m-0 fw-bold">
+                                        <i class="fas fa-clock me-2"></i>Recent Posts
+                                    </h4>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        @foreach (var recent in ViewBag.RecentBlogs as List<Blog>)
+                                        {
+                                            <div class="list-group-item border-0 p-0">
+                                                <div class="d-flex align-items-center p-3 border-bottom">
+                                                    <div class="flex-shrink-0 position-relative">
+                                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@recent.Id" class="d-block overflow-hidden" style="border-radius: 10px; width: 80px; height: 80px;">
+                                                            <img src="@Url.Content(recent.ImagePath)" alt="@recent.Title" 
+                                                                class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;">
+                                                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-0 hover-overlay" 
+                                                                style="transition: opacity 0.3s ease;"></div>
+                                                        </a>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-3">
+                                                        <h6 class="mb-1">
+                                                            <a asp-controller="Home" asp-action="Details" asp-route-id="@recent.Id" 
+                                                            class="text-decoration-none fw-bold" style="color: #333; transition: color 0.2s ease;">
+                                                                @(recent.Title.Length > 45 ? recent.Title.Substring(0, 45) + "..." : recent.Title)
+                                                            </a>
+                                                        </h6>
+                                                        <div class="d-flex align-items-center small text-muted">
+                                                            <div class="d-flex align-items-center me-3">
+                                                                <i class="fa-solid fa-calendar-days me-1" style="color: #ff5e14;"></i>
+                                                                <span>@recent.CreatedAt.ToString("dd MMM yyyy")</span>
+                                                            </div>
+                                                            <div class="ms-auto">
+                                                                <a asp-controller="Home" asp-action="Details" asp-route-id="@recent.Id" 
+                                                                class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                                                    Read
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-light text-center p-3">
+                                    <a asp-controller="Home" asp-action="Blog" class="btn btn-outline-primary rounded-pill px-4">
+                                        <i class="fas fa-newspaper me-2"></i>View All Posts
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <style>
+                                .hover-overlay:hover {
+                                    opacity: 0.2 !important;
+                                }
+                                .list-group-item:hover img {
+                                    transform: scale(1.05);
+                                }
+                                .list-group-item:hover a.text-decoration-none {
+                                    color: #ff5e14 !important;
+                                }
+                            </style>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

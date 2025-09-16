@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="shortcut icon" href="@Url.Content("~/img/favicon.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/all.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/animate.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/splitting.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/magnific-popup.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/meanmenu.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/swiper-bundle.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/nice-select.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/color.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/main.css")" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    @await Html.PartialAsync("_Header")
+
+    <main role="main" class="flex-grow-1 main-content-wrapper">
+        <div class="container-fluid">
+            @RenderBody()
+        </div>
+    </main>
+
+    @await Html.PartialAsync("_Footer")
+    
+    <script src="@Url.Content("~/lib/jquery/dist/jquery.min.js")"></script>
+    <script src="@Url.Content("~/lib/bootstrap/dist/js/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-3.7.1.min.js")"></script>
+    <script src="@Url.Content("~/js/viewport.jquery.js")"></script>
+    <script src="@Url.Content("~/js/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/js/gsap/gsap.js")"></script>
+    <script src="@Url.Content("~/js/gsap/gsap-scroll-to-plugin.js")"></script>
+    <script src="@Url.Content("~/js/gsap/gsap-scroll-smoother.js")"></script>
+    <script src="@Url.Content("~/js/gsap/gsap-scroll-trigger.js")"></script>
+    <script src="@Url.Content("~/js/splitting.js")"></script>
+    <script src="@Url.Content("~/js/jquery.nice-select.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.waypoints.js")"></script>
+    <script src="@Url.Content("~/js/jquery.counterup.min.js")"></script>
+    <script src="@Url.Content("~/js/swiper-bundle.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.meanmenu.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.magnific-popup.min.js")"></script>
+    <script src="@Url.Content("~/js/wow.min.js")"></script>
+    <script src="@Url.Content("~/js/splitting-animation.js")"></script>
+    <script src="@Url.Content("~/js/main.js")"></script>
+</body>
+</html>

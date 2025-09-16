@@ -1,0 +1,231 @@
+@model Stone_web.Models.Blog
+
+<div class="modal-header border-0 pb-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px 15px 0 0;">
+    <div class="d-flex align-items-center text-white">
+        <div class="me-3 p-2 rounded-circle mx-2" style="background: rgba(255,255,255,0.2);">
+            <i class="fas fa-edit fa-lg"></i>
+        </div>
+        <div class="mb-2">
+            <h4 class="modal-title fw-bold">Edit Blog Post</h4>
+            <small class="opacity-75">Update your blog content</small>
+        </div>
+    </div>
+</div>
+
+<form id="editQuoteForm" enctype="multipart/form-data">
+    <div class="modal-body p-4" style="background: linear-gradient(to bottom, #f8f9ff 0%, #ffffff 100%);">
+        <input type="hidden" id="editBlogId" name="Id" value="@Model.Id" />
+        
+        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+            <div class="card-body p-3">
+                <label for="editTitle" class="form-label fw-bold text-primary mb-2">
+                    <i class="fas fa-heading me-2"></i>Blog Title
+                </label>
+                <input type="text" 
+                       id="editTitle" 
+                       name="Title" 
+                       class="form-control form-control-lg border-0 shadow-sm" 
+                       value="@Model.Title" 
+                       required 
+                       placeholder="Enter your blog title"
+                       style="border-radius:8px; background: #f8f9ff; border-left:3px solid #667eea !important;">
+                <div class="invalid-feedback">Please enter a blog title</div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-body p-3">
+                <label for="editContent" class="form-label fw-bold text-primary mb-2">
+                    <i class="fas fa-paragraph me-2"></i>Blog Content
+                </label>
+                <textarea id="editContent" 
+                          name="Content" 
+                          class="form-control border-0 shadow-sm" 
+                          rows="6" 
+                          required 
+                          placeholder="Write your blog content here..."
+                          style="border-radius:8px; background: #f8f9ff; border-left:3px solid #667eea !important; resize: vertical;">@Model.Content</textarea>
+                <div class="invalid-feedback">Please enter blog content</div>
+                <small class="text-muted mt-2 d-block"><i class="fas fa-info-circle me-1"></i>Supports HTML formatting for rich text content</small>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-body p-3">
+                <label for="editImage" class="form-label fw-bold text-primary mb-2">
+                    <i class="fas fa-image me-2"></i>Upload New Image
+                </label>
+                <div class="upload-area p-3 rounded" style="border: 2px dashed #667eea; background: #f8f9ff; transition: all 0.3s;" onclick="document.getElementById('editImage').click()">
+                    <div class="text-center">
+                        <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                        <p class="mb-1 fw-semibold">Click to upload or drag & drop</p>
+                        <small class="text-muted">Support: JPG, PNG, GIF (Max: 5MB)</small>
+                    </div>
+                </div>
+                <input type="file" 
+                       id="editImage" 
+                       name="Image" 
+                       class="d-none" 
+                       accept="image/*" 
+                       onchange="previewEditImage(this)">
+                <small class="text-muted mt-2 d-block"><i class="fas fa-info-circle me-1"></i>Leave empty to keep current image</small>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                <div class="card-body p-3">
+                    <label class="form-label fw-bold text-primary">
+                        <i class="fas fa-eye me-2"></i>Current Image
+                    </label>
+                    <div class="text-center p-3 rounded" style="background: #f8f9ff;">
+                        <img id="currentImage" 
+                             src="@Model.ImagePath" 
+                             alt="Current Blog Image" 
+                             class="img-fluid rounded shadow-sm" 
+                             style="max-width: 230px; height: auto; border: 3px solid #ffffff;">
+                        <div class="mt-2">
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Active Image</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div id="editImagePreviewContainer" class="card border-0 shadow-sm mb-4 d-none" style="border-radius: 12px; border: 2px solid #28a745 !important;">
+            <div class="card-body p-3">
+                <label class="form-label fw-bold text-success mb-2">
+                    <i class="fas fa-image me-2"></i>New Image Preview
+                </label>
+                <div class="text-center p-3 rounded" style="background: #f0fff4;">
+                    <div class="position-relative d-inline-block">
+                        <img id="editImagePreview" 
+                             src="#" 
+                             alt="New Image Preview" 
+                             class="img-fluid rounded shadow-sm"
+                             style="max-width: 280px; height: auto; border: 3px solid #ffffff;">
+                        <button type="button" 
+                                class="btn btn-sm btn-danger position-absolute shadow-sm" 
+                                style="top:10px; right:10px; border-radius:50%; width:32px; height:32px; padding:0;"
+                                onclick="clearEditImagePreview()"
+                                title="Remove new image">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>New Image (Not Saved)</span>
+                    </div>
+                    <small class="text-success d-block mt-1">This will replace the current image when saved</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info d-none" id="editFormMessage" role="alert">
+            <i class="fas fa-info-circle me-2"></i>
+            <span id="editFormMessageText"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer border-0 pt-2" style="background: #f8f9ff; border-radius: 0 0 15px 15px;">
+        <div class="d-flex gap-3 w-100 justify-content-end">
+            <button type="submit" class="btn btn-lg px-4 shadow-sm" id="saveEditBtn" 
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 25px; color: white;">
+                <i class="fas fa-save me-2"></i>
+            </button>
+        </div>
+    </div>
+</form>
+
+<script>
+    function previewEditImage(input) {
+        var preview = document.getElementById('editImagePreview');
+        var container = document.getElementById('editImagePreviewContainer');
+        var uploadArea = document.querySelector('.upload-area');
+        
+        if (input.files && input.files[0]) {
+            if (input.files[0].size > 5 * 1024 * 1024) {
+                showEditFormMessage('File size must be less than 5MB', 'danger');
+                input.value = '';
+                return;
+            }
+            
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                container.classList.remove('d-none');
+                uploadArea.style.border = '2px solid #28a745';
+                uploadArea.style.background = '#f0fff4';
+                uploadArea.innerHTML = '<div class="text-center"><i class="fas fa-check-circle fa-2x text-success mb-2"></i><p class="mb-1 fw-semibold text-success">Image Selected Successfully!</p><small class="text-muted">Preview shown below</small></div>';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    function clearEditImagePreview() {
+        var input = document.getElementById('editImage');
+        var preview = document.getElementById('editImagePreview');
+        var container = document.getElementById('editImagePreviewContainer');
+        var uploadArea = document.querySelector('.upload-area');
+        
+        input.value = '';
+        preview.src = '#';
+        container.classList.add('d-none');
+        
+        // Reset upload area
+        uploadArea.style.border = '2px dashed #667eea';
+        uploadArea.style.background = '#f8f9ff';
+        uploadArea.innerHTML = '<div class="text-center"><i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i><p class="mb-1 fw-semibold">Click to upload or drag & drop</p><small class="text-muted">Support: JPG, PNG, GIF (Max: 5MB)</small></div>';
+    }
+    
+    function closeEditModal() {
+        
+        var form = document.getElementById('editQuoteForm');
+        if (form) {
+            form.reset();
+        }
+        clearEditImagePreview();
+        
+        var messageDiv = document.getElementById('editFormMessage');
+        if (messageDiv) {
+            messageDiv.classList.add('d-none');
+        }
+        
+        var modal = bootstrap.Modal.getInstance(document.getElementById('editBlogModal'));
+        if (modal) {
+            modal.hide();
+        } else {
+            $('#editBlogModal').modal('hide');
+        }
+    }
+    
+    function showEditFormMessage(message, type = 'info') {
+        var messageDiv = document.getElementById('editFormMessage');
+        var messageText = document.getElementById('editFormMessageText');
+        
+        if (messageDiv && messageText) {
+            messageDiv.className = `alert alert-${type} animate__animated animate__fadeIn`;
+            messageText.textContent = message;
+            messageDiv.classList.remove('d-none');
+            
+            // Hide message after 5 seconds
+            setTimeout(function() {
+                messageDiv.classList.add('d-none');
+            }, 5000);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        var uploadArea = document.querySelector('.upload-area');
+        if (uploadArea) {
+            uploadArea.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.borderColor = '#764ba2';
+            });
+            
+            uploadArea.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.borderColor = '#667eea';
+            });
+        }
+    });
+</script>

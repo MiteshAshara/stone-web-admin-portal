@@ -1,0 +1,216 @@
+﻿<div class="container-fluid mt-2">
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+            <div class="small-box bg-primary shadow-sm">
+                <div class="inner">
+                    <h3>@ViewBag.TotalContacts</h3>
+                    <p>Contact Messages</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <a asp-controller="Admin" asp-action="Contact" class="small-box-footer">
+                    View messages <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+            <div class="small-box bg-info shadow-sm">
+                <div class="inner">
+                    <h3>@ViewBag.TodayContacts</h3>
+                    <p>Today's Messages</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <a asp-controller="Admin" asp-action="Contact" class="small-box-footer">View details <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+            <div class="small-box bg-success shadow-sm">
+                <div class="inner">
+                    <h3>@ViewBag.TotalBlogs</h3>
+                    <p>Blog Posts</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <a asp-controller="Quotes" asp-action="Index" class="small-box-footer">Manage blogs <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+            <div class="small-box bg-primary shadow-sm">
+                <div class="inner">
+                    <h3>@ViewBag.ThisMonthContacts</h3>
+                    <p>This Month's Messages</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <a asp-controller="Admin" asp-action="Contact" class="small-box-footer">View details <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-chart-pie mr-2"></i> Contact & Blog Activity Overview
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <canvas id="contactActivityChart" height="300"></canvas>
+                        </div>
+                        <div class="col-lg-4 mt-3">
+                            <div class="mt-4">
+                                <div class="d-flex justify-content-between align-items-center mb-4 p-2">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-circle text-primary mr-2"></i>
+                                        <span class="font-weight-bold">This Month's Contacts</span>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill px-3 py-2">@ViewBag.ThisMonthContacts</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-4 p-2">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-circle text-warning mr-2"></i>
+                                        <span class="font-weight-bold">Total Contacts</span>
+                                    </div>
+                                    <span class="badge bg-warning rounded-pill px-3 py-2">@ViewBag.TotalContacts</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center p-2">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-circle text-danger mr-2"></i>
+                                        <span class="font-weight-bold">Total Blogs</span>
+                                    </div>
+                                    <span class="badge bg-danger rounded-pill px-3 py-2">@ViewBag.TotalBlogs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('contactActivityChart').getContext('2d');
+        const todayContacts = @ViewBag.TodayContacts;
+        const thisMonthContacts = @ViewBag.ThisMonthContacts;
+        const totalContacts = @ViewBag.TotalContacts;
+        const totalBlogs = @ViewBag.TotalBlogs;
+
+        const contactActivityChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: [
+                    "Today's Contacts",
+                    "This Month's Contacts",
+                    "Total Contacts",
+                    "Total Blogs"
+                ],
+                datasets: [{
+                    data: [
+                        todayContacts,
+                        thisMonthContacts,
+                        totalContacts,
+                        totalBlogs
+                    ],
+                    backgroundColor: [
+                        '#36b9cc',
+                        '#4e73df',
+                        '#f6c23e',
+                        '#e67300' 
+                    ],
+                    borderWidth: 1,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+<style>
+    .small-box {
+        border-radius: 8px;
+        position: relative;
+        display: block;
+        color: #fff;
+        transition: all .3s ease;
+        overflow: hidden;
+    }
+
+        .small-box > .inner {
+            padding: 20px;
+        }
+
+        .small-box h3 {
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0;
+            white-space: nowrap;
+            padding: 0;
+        }
+
+        .small-box p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        .small-box .icon {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 60px;
+            color: rgba(255,255,255,0.15);
+        }
+
+        .small-box .small-box-footer {
+            position: relative;
+            text-align: center;
+            padding: 5px 0;
+            color: #fff;
+            display: block;
+            background-color: rgba(0,0,0,.1);
+            text-decoration: none;
+        }
+
+            .small-box .small-box-footer:hover {
+                background-color: rgba(0,0,0,.15);
+            }
+
+    .bg-info {
+        background-color: #36b9cc !important;
+    }
+</style>

@@ -1,0 +1,38 @@
+﻿CREATE TABLE [dbo].[AdminUsers] (
+    [Id]           INT            IDENTITY (1, 1) NOT NULL,
+    [Username]     NVARCHAR (50)  NOT NULL,
+    [PasswordHash] NVARCHAR (100) NOT NULL,
+    [Role]         NVARCHAR (50)  NOT NULL,
+    [CreatedAt]    DATETIME2 (7)  NOT NULL,
+    [LastLoginAt]  DATETIME2 (7)  NULL,
+    [IsActive]     BIT            NOT NULL,
+    CONSTRAINT [PK_AdminUsers] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+CREATE TABLE [dbo].[Blogs] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [Title]     NVARCHAR (MAX) NOT NULL,
+    [Content]   NVARCHAR (MAX) NOT NULL,
+    [CreatedAt] DATETIME2 (7)  NOT NULL,
+    [UpdatedAt] DATETIME2 (7)  NULL,
+    [ImagePath] NVARCHAR (MAX) NULL,
+    CONSTRAINT [PK_Blogs] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+CREATE TABLE [dbo].[ContactMessages] (
+    [Id]          INT            IDENTITY (1, 1) NOT NULL,
+    [FirstName]   NVARCHAR (MAX) NOT NULL,
+    [LastName]    NVARCHAR (MAX) NOT NULL,
+    [PhoneNumber] NVARCHAR (MAX) NOT NULL,
+    [Email]       NVARCHAR (MAX) NOT NULL,
+    [Message]     NVARCHAR (MAX) NOT NULL,
+    [CreatedAt]   DATETIME2 (7)  NOT NULL,
+    CONSTRAINT [PK_ContactMessages] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+CREATE TABLE [dbo].[__EFMigrationsHistory] (
+    [MigrationId]    NVARCHAR (150) NOT NULL,
+    [ProductVersion] NVARCHAR (32)  NOT NULL,
+    CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY CLUSTERED ([MigrationId] ASC)
+);
+
